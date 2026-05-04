@@ -1,0 +1,89 @@
+﻿@model CarApi.ViewModels.CarPageViewModel
+
+<h1>Car Manager</h1>
+
+@if (TempData["Errors"] != null)
+{
+    <p style="color: red">@TempData["Errors"]</p>
+}
+
+<h2>Add new car</h2>
+
+<form asp-controller="CarMvc" asp-action="Create" method="post">
+    <input name="Brand" placeholder="Brand" />
+    <input name="Model" placeholder="Model" />
+    <input name="Year" placeholder="Year" type="number" />
+    <input name="Color" placeholder="Color" />
+    <input name="Mileage" placeholder="Mileage" type="number" />
+    <input name="HorsePower" placeholder="HorsePower" type="number" />
+
+    <label>
+        Available
+        <input name="IsAvailable" type="checkbox" value="true" />
+    </label>
+
+    <button type="submit">Create car</button>
+</form>
+
+
+
+<h2>Update car</h2>
+
+<form asp-controller="CarMvc" asp-action="Update" method="post">
+    <input name="id" placeholder="Car ID" type="number" />
+
+    <input name="Brand" placeholder="Brand" />
+    <input name="Model" placeholder="Model" />
+    <input name="Year" placeholder="Year" type="number" />
+    <input name="Color" placeholder="Color" />
+    <input name="Mileage" placeholder="Mileage" type="number" />
+    <input name="HorsePower" placeholder="HorsePower" type="number" />
+
+    <label>
+        Available
+        <input name="IsAvailable" type="checkbox" value="true" />
+    </label>
+
+    <button type="submit">Update car</button>
+</form>
+
+<hr />
+
+<h2>All cars</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Color</th>
+            <th>Mileage</th>
+            <th>HP</th>
+            <th>Available</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model.Cars)
+        {
+            <tr>
+                <td>@car.Id</td>
+                <td>@car.Brand</td>
+                <td>@car.Model</td>
+                <td>@car.Year</td>
+                <td>@car.Color</td>
+                <td>@car.Mileage</td>
+                <td>@car.HorsePower</td>
+                <td>@car.IsAvailable</td>
+                <td>
+                    <form asp-controller="CarMvc" asp-action="Delete" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@car.Id" />
+                        <button type="submit" style="color:red;">❌</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
